@@ -367,8 +367,6 @@ function ashe_about_page_output() {
 		<?php elseif ( $active_tab == 'ashe_tab_3' ) : ?>
 			
 			<div class="three-columns-wrap">
-				
-				<br><br>
 
 				<?php
 
@@ -411,14 +409,12 @@ function ashe_about_page_output() {
 
 			<div class="four-columns-wrap support">
 
-				<br>
-
 				<div class="column-width-4">
 					<h3>
 						<span class="dashicons dashicons-sos"></span>
 						<?php esc_html_e( 'Forums', 'ashe' ); ?>
 					</h3>
-					<p><?php esc_html_e( 'Before asking a questions it\'s highly recommended to search on forums, but if you can\'t find the solution feel free to create a new topic.', 'ashe' ); ?></p>
+					<p><?php esc_html_e( 'Before asking a question it\'s highly recommended to search on forums, but if you can\'t find the solution feel free to create a new topic.', 'ashe' ); ?></p>
 					<a target="_blank" class="button button-primary" href="<?php echo esc_url('https://wp-royal-themes.com/support-ashe-free/?ref=ashe-free-backend-about-support-forum/'); ?>"><?php esc_html_e( 'Go to Support Forums', 'ashe' ); ?></a>
 				</div>
 
@@ -452,8 +448,6 @@ function ashe_about_page_output() {
 			</div>
 
 		<?php elseif ( $active_tab == 'ashe_tab_5' ) : ?>
-
-			<br><br>
 
 			<table class="free-vs-pro form-table">
 				<thead>

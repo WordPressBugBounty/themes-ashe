@@ -459,7 +459,46 @@
 
 	            dataSettings = $(element).data('slick') || {};
 
-	            _.options = $.extend({}, _.defaults, settings, dataSettings);
+	            // data-slick is page content. A comment can carry it through kses.
+	            // Keep the flags this theme prints (slidesToShow, fade, arrows, dots).
+	            // Drop strings and objects so prevArrow, nextArrow, appendArrows,
+	            // appendDots, slide and responsive never reach jQuery's HTML parser.
+	            // Theme settings are applied last and cannot be overridden.
+	            dataSettings = (function( raw ) {
+	                var safe = {};
+
+	                if ( ! raw || typeof raw !== 'object' ) {
+	                    return safe;
+	                }
+
+	                if ( typeof raw.slidesToShow === 'number' && isFinite( raw.slidesToShow ) ) {
+	                    safe.slidesToShow = raw.slidesToShow;
+	                }
+
+	                if ( raw.fade === true || raw.fade === false ) {
+	                    safe.fade = raw.fade;
+	                }
+
+	                if ( raw.arrows === true || raw.arrows === false ) {
+	                    safe.arrows = raw.arrows;
+	                }
+
+	                if ( raw.dots === true || raw.dots === false ) {
+	                    safe.dots = raw.dots;
+	                }
+
+	                return safe;
+	            }( dataSettings ));
+
+	            _.options = $.extend({}, _.defaults, dataSettings, settings);
+
+	            if ( ! _.options.appendArrows || ! _.options.appendArrows.jquery ) {
+	                _.options.appendArrows = _.$slider;
+	            }
+
+	            if ( ! _.options.appendDots || ! _.options.appendDots.jquery ) {
+	                _.options.appendDots = _.$slider;
+	            }
 
 	            _.currentSlide = _.options.initialSlide;
 

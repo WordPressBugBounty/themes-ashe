@@ -57,7 +57,8 @@ jQuery(document).ready(function( $ ) {
 	RTL = true;
 	}
 
-	$('#featured-slider').slick({
+	// Only the theme slider. A comment can print another #featured-slider.
+	$('.featured-slider-area > #featured-slider').slick({
 		prevArrow: '<span class="prev-arrow icon-left-open-big"></span>',
 		nextArrow: '<span class="next-arrow icon-right-open-big"></span>',
 		dotsClass: 'slider-dots',

@@ -35,20 +35,36 @@ class asheRatingNotice {
         }
     }
 
+    private function ashe_verify_rating_request() {
+        check_ajax_referer( 'ashe_rating_notice_nonce', 'nonce' );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die(
+                esc_html__( 'Insufficient permissions.', 'ashe' ),
+                '',
+                array( 'response' => 403 )
+            );
+        }
+    }
+
     public function ashe_rating_maybe_later() {
+        $this->ashe_verify_rating_request();
         update_option('ashe_random_number', 10);
         update_option('ashe_activation_time', strtotime('now'));
     }
     
     public function ashe_rating_dismiss_notice() {
+        $this->ashe_verify_rating_request();
         update_option( 'ashe_rating_dismiss_notice', true );
     }
 
-    function ashe_rating_already_rated() {    
+    function ashe_rating_already_rated() {
+        $this->ashe_verify_rating_request();
         update_option( 'ashe_rating_already_rated' , true );
     }
 
     public function ashe_rating_need_help() {
+        $this->ashe_verify_rating_request();
         // Reset Activation Time if user Needs Help
         update_option('ashe_random_number', 10);
         update_option( 'ashe_activation_time', strtotime('now') );
@@ -78,7 +94,13 @@ class asheRatingNotice {
         }
     }
 
-    public function enqueue_scripts() { 
+    public function enqueue_scripts() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        $nonce = esc_js( wp_create_nonce( 'ashe_rating_notice_nonce' ) );
+
         echo "
         <script>
         jQuery( document ).ready( function() {
@@ -89,6 +111,7 @@ class asheRatingNotice {
                     url: ajaxurl,
                     data: {
                         action: 'ashe_rating_dismiss_notice',
+                        nonce: '{$nonce}',
                     }
                 })
             });
@@ -99,6 +122,7 @@ class asheRatingNotice {
                     url: ajaxurl,
                     data: {
                         action: 'ashe_rating_maybe_later',
+                        nonce: '{$nonce}',
                     }
                 })
             });
@@ -109,6 +133,7 @@ class asheRatingNotice {
                     url: ajaxurl,
                     data: {
                         action: 'ashe_rating_already_rated',
+                        nonce: '{$nonce}',
                     }
                 })
             });
@@ -118,6 +143,7 @@ class asheRatingNotice {
                     url: ajaxurl,
                     data: {
                         action: 'ashe_rating_need_help',
+                        nonce: '{$nonce}',
                     }
                 })
             });
